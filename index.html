@@ -103,8 +103,7 @@ async function refreshGalleries(){
 async function createGallery(){
  const title=$("newTitle").value.trim(),code=$("newCode").value.trim();if(!title||!code){status("createStatus","Add a title and a private access code.");return}
  status("createStatus","Creating gallery…");
- const {data,error}=await client.functions.invoke(EDGE_FUNCTION,{body:{action:"create",title,date:$("newDate").value,note:$("newNote").value,code}});
- if(error||data?.error){status("createStatus",data?.error||error.message);return}
+const {data,error}=await client.functions.invoke(EDGE_FUNCTION,{body:{action:"create",title,date:document.getElementById("newDate").value,note:document.getElementById("newNote").value,code}}); if(error||data?.error){status("createStatus",data?.error||error.message);return}
  $("newTitle").value="";$("newDate").value="";$("newCode").value="";$("newNote").value="";status("createStatus","Gallery created. Share its access code with your client.");await refreshGalleries()
 }
 async function deleteGallery(g){
